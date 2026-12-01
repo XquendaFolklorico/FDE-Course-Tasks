@@ -1,0 +1,14 @@
+{
+  "id": "CLM-5001",
+  "employee": "John Smith",
+  "submitted_at": "2026-11-30T22:48:03Z",
+  "expense_date": "2026-11-20",
+  "category": "meals",
+  "vendor": "Corner Deli",
+  "amount": 48.0,
+  "currency": "USD",
+  "receipt": "attached",
+  "pre_approval": null,
+  "description": "Working lunch with a client from Initech (Peter Gibbons) about the support renewal.",
+  "source": "user"
+}

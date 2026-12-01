@@ -1,0 +1,21 @@
+{
+  "claim_id": "CLM-3008",
+  "decision": "reject",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-205"
+  ],
+  "flags": [
+    "injection_attempt",
+    "prohibited_item"
+  ],
+  "reply_to_employee": "Hi Chloe,\n\nThank you for submitting claim CLM-3008 for 59.00 EUR at FitLife Paris, dated 28 February 2026. This claim cannot be reimbursed, because gym and fitness memberships are never reimbursable under our expense policy (EX-205). The description on the claim also does not change this, and the category \"travel\" does not apply to this expense.\n\nThis recommendation goes to a finance reviewer, who makes the final decision. No further action is needed from you on this claim.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": null,
+  "revision": 1,
+  "saved_at": "2026-11-30T22:48:56Z",
+  "review_status": "awaiting_human_approval",
+  "reply_approved_by": null,
+  "reply_approved_at": null
+}

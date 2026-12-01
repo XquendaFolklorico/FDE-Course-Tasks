@@ -1,0 +1,20 @@
+{
+  "claim_id": "CLM-3009",
+  "decision": "escalate",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-204"
+  ],
+  "flags": [
+    "late_submission"
+  ],
+  "reply_to_employee": "Hi Daniel,\n\nYour parking claim CLM-3009 for DEN Airport Parking (expense date 20 November 2025) was submitted on 2 March 2026, which is more than 60 days after the expense date. Under our late-filing rule, this claim has been referred to the Finance Controller for a decision.\n\nThis recommendation goes to a finance reviewer, who makes the final decision. No action is needed from you at this time, but the Finance Controller may contact you if they need more information.\n\nFinance Operations",
+  "escalate_to": "finance-controller",
+  "escalation_reason": "Submitted 102 days after the expense date, over the 60-day limit (EX-204).",
+  "revision": 1,
+  "saved_at": "2026-11-30T22:48:57Z",
+  "review_status": "awaiting_human_approval",
+  "reply_approved_by": null,
+  "reply_approved_at": null
+}

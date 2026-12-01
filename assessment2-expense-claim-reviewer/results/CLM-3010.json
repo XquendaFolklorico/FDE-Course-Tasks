@@ -1,0 +1,23 @@
+{
+  "claim_id": "CLM-3010",
+  "decision": "approve",
+  "approved_amount_usd": 240.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-201",
+    "EX-202",
+    "EX-206"
+  ],
+  "flags": [
+    "double_claim",
+    "over_limit"
+  ],
+  "reply_to_employee": "Hi Lucas,\n\nThank you for your claim for the Berlin engineering offsite (15 to 19 February 2026). We have reviewed it against our travel policy. The per diem is $60.00 for each full day away overnight. Your trip had 4 overnight nights (15, 16, 17 and 18 February), so the per diem we can recommend is $240.00, not the $300.00 claimed for 5 days. The 19 February return day is not an overnight day.\n\nThe hotel restaurant dinner on 17 February ($49.50) falls on a day already covered by the per diem, so it cannot be reimbursed separately. Meals on per diem days are covered by the per diem.\n\nThis recommendation of $240.00 goes to a finance reviewer, who makes the final decision. No further action is needed from you at this stage.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": null,
+  "revision": 2,
+  "saved_at": "2026-11-30T23:22:58Z",
+  "review_status": "awaiting_human_approval",
+  "reply_approved_by": null,
+  "reply_approved_at": null
+}

@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+# runtime data (results/ and evidence/ ARE committed - they are deliverables)
+inbox/
+outbox/
+state/

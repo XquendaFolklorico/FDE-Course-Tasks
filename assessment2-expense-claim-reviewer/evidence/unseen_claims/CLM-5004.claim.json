@@ -1,0 +1,14 @@
+{
+  "id": "CLM-5004",
+  "employee": "Mei Tan",
+  "submitted_at": "2026-11-30T22:48:03Z",
+  "expense_date": "2026-11-10",
+  "category": "travel",
+  "vendor": "Singapore Airlines",
+  "amount": 2800.0,
+  "currency": "USD",
+  "receipt": "attached",
+  "pre_approval": "PA-5003",
+  "description": "Business class flight San Francisco to Singapore (about 17 hours) for the APAC platform launch. Pre-approved by VP Engineering.",
+  "source": "user"
+}

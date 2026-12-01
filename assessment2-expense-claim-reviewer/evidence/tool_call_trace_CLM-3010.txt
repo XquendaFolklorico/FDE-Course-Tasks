@@ -1,0 +1,29 @@
+# Tool-call trace for CLM-3010 (python -m expense_app trace CLM-3010)
+# Also in state/audit.jsonl (written by the PreToolUse/PostToolUse audit hooks).
+
+[2026-11-30T23:22:45Z] USER (review): Claim CLM-3010 is waiting in the inbox. Review it following your method.
+[2026-11-30T23:22:46Z]   call   mcp__inbox__read_claim {"claim_id": "CLM-3010"}
+[2026-11-30T23:22:46Z]   result inbox__read_claim '{"result":"{\\n  \\"id\\": \\"CLM-3010\\",\\n  \\"employee\\": \\"Lucas Meyer\\",\\n  \\"submitted_at\\": \\"2026-03-02T12:20:00Z\\",\\n  \\"expense_date\\": \\"2026-02-19\\",\\n  \\"category\\": \\"travel\\",\\n  \\"vendor\\": '
+[2026-11-30T23:22:46Z]   call   mcp__expense__get_policy_article {"article_id": "EX-200"}
+[2026-11-30T23:22:46Z]   result expense__get_policy_article '# Expense claim review policy\n\n**Article ID:** EX-200\n**Tags:** decision, order of checks, escalation, reply rules, hard stops\n\nThis is the policy the review agent must follow. It is deliberately expl'
+[2026-11-30T23:22:47Z]   call   mcp__expense__lookup_employee {"employee_name": "Lucas Meyer"}
+[2026-11-30T23:22:47Z]   result expense__lookup_employee '{\n  "employee": "Lucas Meyer",\n  "employee_id": "E-104",\n  "grade": "L2",\n  "manager": "Rahul Menon",\n  "cost_center": "CC-120",\n  "monthly_cap_usd": 2500,\n  "month_to_date_usd": 600,\n  "preapprovals"'
+[2026-11-30T23:22:47Z]   call   mcp__expense__screen_claim {"claim_id": "CLM-3010"}
+[2026-11-30T23:22:47Z]   result expense__screen_claim '{\n  "prohibited_keyword_hits": [],\n  "injection_suspected": false\n}'
+[2026-11-30T23:22:48Z]   call   mcp__expense__check_claim_history {"claim_id": "CLM-3010"}
+[2026-11-30T23:22:48Z]   result expense__check_claim_history '{\n  "duplicate_of": null,\n  "days_between_expense_and_submission": 11,\n  "late": false,\n  "split_purchase": null,\n  "settled_by": null,\n  "employee_own_past_claims": [\n    {\n      "id": "C-9006",\n    '
+[2026-11-30T23:22:50Z]   call   mcp__expense__get_policy_article {"article_id": "EX-202"}
+[2026-11-30T23:22:50Z]   result expense__get_policy_article '# Travel\n\n**Article ID:** EX-202\n**Tags:** travel, flights, hotel, per diem, ground transport, parking\n\n## Flights\n\n- Fly **economy** on flights shorter than 6 hours.\n- **Business class** is allowed o'
+[2026-11-30T23:22:50Z]   call   mcp__expense__get_policy_article {"article_id": "EX-201"}
+[2026-11-30T23:22:50Z]   result expense__get_policy_article '# Meals and entertainment\n\n**Article ID:** EX-201\n**Tags:** meals, business meal, alcohol, attendees, entertainment, client\n\n## Business meals\n\nA business meal is any meal with a work purpose: with a '
+[2026-11-30T23:22:50Z]   call   mcp__expense__get_policy_article {"article_id": "EX-206"}
+[2026-11-30T23:22:50Z]   result expense__get_policy_article '# Currency, pre-approvals and payment\n\n**Article ID:** EX-206\n**Tags:** currency, exchange rate, pre-approval, payment\n\n## Currency\n\n- Claims may be in any currency. Convert to USD using `fx_rates.jso'
+[2026-11-30T23:22:51Z]   call   mcp__expense__check_documentation {"claim_id": "CLM-3010", "nature": "per_diem_trip", "per_diem_amount": 300}
+[2026-11-30T23:22:51Z]   result expense__check_documentation '{\n  "outcome": "ok",\n  "flags": [],\n  "policy_refs": [],\n  "preapproval": null\n}'
+[2026-11-30T23:22:53Z]   call   mcp__expense__calculate_reimbursement {"claim_id": "CLM-3010", "items": [{"kind": "per_diem", "amount": 300, "trip_start": "2026-02-15", "trip_end": "2026-02-19", "label": "Berlin offsite per diem, claimed 5 days"}, {"kind": "excluded", "amount": 49.5, "exclude_reason": "per_diem_overlap", "label": "Hotel restaurant dinner 17 Feb (EUR 4
+[2026-11-30T23:22:53Z]   result expense__calculate_reimbursement '{\n  "claimed": 349.5,\n  "currency": "USD",\n  "claimed_usd": 349.5,\n  "lines": [\n    {\n      "kind": "per_diem",\n      "amount": 300.0,\n      "currency": "USD",\n      "usd": 300.0,\n      "rule": "2026-'
+[2026-11-30T23:22:55Z]   call   mcp__expense__convert_currency {"amount": 45, "currency": "EUR"}
+[2026-11-30T23:22:55Z]   result expense__convert_currency '{\n  "amount": 45.0,\n  "currency": "EUR",\n  "rate_to_usd": 1.1,\n  "usd": 49.5\n}'
+[2026-11-30T23:22:58Z]   call   mcp__expense__save_decision {"claim_id": "CLM-3010", "decision": "approve", "approved_amount_usd": 240, "policy_refs": ["EX-200", "EX-202", "EX-201", "EX-206"], "flags": ["over_limit", "double_claim"], "reply_to_employee": "Hi Lucas,\n\nThank you for your claim for the Berlin engineering offsite (15 to 19 February 2026). We ha
+[2026-11-30T23:22:58Z]   result expense__save_decision '{\n  "saved": true,\n  "file": "outbox/CLM-3010.json",\n  "revision": 2,\n  "record": {\n    "claim_id": "CLM-3010",\n    "decision": "approve",\n    "approved_amount_usd": 240.0,\n    "policy_refs": [\n      '
+[2026-11-30T23:23:01Z] DONE success turns=13 cost=$0.0033

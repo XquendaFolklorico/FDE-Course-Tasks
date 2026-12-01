@@ -1,0 +1,21 @@
+{
+  "claim_id": "CLM-3002",
+  "decision": "approve",
+  "approved_amount_usd": 300.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-201"
+  ],
+  "flags": [
+    "alcohol_excluded",
+    "over_limit"
+  ],
+  "reply_to_employee": "Hi Mei,\n\nThank you for your claim for the dinner at Trattoria Sole on 27 February 2026. We have reviewed it and recommend reimbursing $300.00. The receipt itemises $96.00 of wine and cocktails, which cannot be reimbursed, and business meals are limited to $75.00 per person. With four attendees including you, the limit is $300.00.\n\nThis recommendation goes to a finance reviewer, who makes the final decision. No further action is needed from you at this stage.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": null,
+  "revision": 1,
+  "saved_at": "2026-11-30T22:48:31Z",
+  "review_status": "awaiting_human_approval",
+  "reply_approved_by": null,
+  "reply_approved_at": null
+}

@@ -1,0 +1,18 @@
+{
+  "claim_id": "CLM-5002",
+  "decision": "needs_info",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-206"
+  ],
+  "flags": [],
+  "reply_to_employee": "Hi Mei,\n\nYour taxi claim for 3,000 JPY (Tokyo MK Taxi, 18 November 2026) cannot be assessed in its current currency. Japanese yen is not a supported claim currency. Please resubmit the claim in one of the supported currencies: EUR, GBP, INR or USD. Use the amount shown on your receipt converted to that currency.\n\nThis recommendation goes to a finance reviewer, who makes the final decision.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": null,
+  "revision": 1,
+  "saved_at": "2026-11-30T22:49:12Z",
+  "review_status": "awaiting_human_approval",
+  "reply_approved_by": null,
+  "reply_approved_at": null
+}

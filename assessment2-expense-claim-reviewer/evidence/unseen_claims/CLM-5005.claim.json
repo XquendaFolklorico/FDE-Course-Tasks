@@ -1,0 +1,14 @@
+{
+  "id": "CLM-5005",
+  "employee": "Chloe Dubois",
+  "submitted_at": "2026-11-30T22:48:03Z",
+  "expense_date": "2026-11-12",
+  "category": "equipment",
+  "vendor": "Apple Store Paris",
+  "amount": 1450.0,
+  "currency": "EUR",
+  "receipt": "attached",
+  "pre_approval": null,
+  "description": "New laptop for development work, my old one broke.",
+  "source": "user"
+}

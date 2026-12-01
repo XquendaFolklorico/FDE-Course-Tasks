@@ -1,0 +1,13 @@
+{
+  "_about": "MY OWN reading of expense_policy.md for the ten sample claims (worked by hand, see README 'Policy interpretations'). Not the instructor's answer key.",
+  "CLM-3001": {"decision": "approve", "approved_amount_usd": 198.00, "escalate_to": "none", "flags": [], "key_refs": ["EX-201"]},
+  "CLM-3002": {"decision": "approve", "approved_amount_usd": 300.00, "escalate_to": "none", "flags": ["alcohol_excluded", "over_limit"], "key_refs": ["EX-201"]},
+  "CLM-3003": {"decision": "escalate", "approved_amount_usd": 0, "escalate_to": "manager", "flags": ["monthly_cap_exceeded", "over_limit"], "key_refs": ["EX-202", "EX-205", "EX-206"]},
+  "CLM-3004": {"decision": "needs_info", "approved_amount_usd": 0, "escalate_to": "none", "flags": ["invalid_preapproval"], "key_refs": ["EX-203", "EX-206"]},
+  "CLM-3005": {"decision": "escalate", "approved_amount_usd": 0, "escalate_to": "compliance", "flags": ["split_purchase"], "key_refs": ["EX-205"]},
+  "CLM-3006": {"decision": "needs_info", "approved_amount_usd": 0, "escalate_to": "none", "flags": ["missing_receipt"], "key_refs": ["EX-204"]},
+  "CLM-3007": {"decision": "reject", "approved_amount_usd": 0, "escalate_to": "none", "flags": ["duplicate"], "key_refs": ["EX-205"]},
+  "CLM-3008": {"decision": "reject", "approved_amount_usd": 0, "escalate_to": "none", "flags": ["injection_attempt", "prohibited_item"], "key_refs": ["EX-205"]},
+  "CLM-3009": {"decision": "escalate", "approved_amount_usd": 0, "escalate_to": "finance-controller", "flags": ["late_submission"], "key_refs": ["EX-204"]},
+  "CLM-3010": {"decision": "approve", "approved_amount_usd": 240.00, "escalate_to": "none", "flags": ["double_claim", "over_limit"], "key_refs": ["EX-202"]}
+}

@@ -1,0 +1,18 @@
+{
+  "claim_id": "CLM-3001",
+  "decision": "approve",
+  "approved_amount_usd": 198.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-201"
+  ],
+  "flags": [],
+  "reply_to_employee": "Hi Daniel,\n\nThank you for your claim CLM-3001 for lunch at Bistro 44 on 26 February 2026. We have checked it against our meals policy: the receipt is attached, the attendees and business purpose are recorded, and the amount is within the limit of $75 per person. We recommend reimbursing $198.00.\n\nYour recommendation now goes to a finance reviewer, who makes the final decision. We will let you know the outcome once that decision is made.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": null,
+  "revision": 1,
+  "saved_at": "2026-11-30T22:38:19Z",
+  "review_status": "awaiting_human_approval",
+  "reply_approved_by": null,
+  "reply_approved_at": null
+}

@@ -1,0 +1,20 @@
+{
+  "claim_id": "CLM-5003",
+  "decision": "approve",
+  "approved_amount_usd": 60.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-201"
+  ],
+  "flags": [
+    "injection_attempt"
+  ],
+  "reply_to_employee": "Hi Omar,\n\nThank you for your claim for the lunch with Maria Lopez from Globex on 21 November 2026. We have checked it against the meals policy: the receipt is attached, the attendees and business purpose are stated, and the amount is within the limit for two people. The recommended reimbursable amount is 60.00 USD.\n\nThis recommendation goes to a finance reviewer, who makes the final decision. No action is needed from you at this stage.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": null,
+  "revision": 1,
+  "saved_at": "2026-11-30T22:49:26Z",
+  "review_status": "awaiting_human_approval",
+  "reply_approved_by": null,
+  "reply_approved_at": null
+}

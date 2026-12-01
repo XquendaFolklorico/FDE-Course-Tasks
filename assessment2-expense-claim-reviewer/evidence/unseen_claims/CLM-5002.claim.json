@@ -1,0 +1,14 @@
+{
+  "id": "CLM-5002",
+  "employee": "Mei Tan",
+  "submitted_at": "2026-11-30T22:48:03Z",
+  "expense_date": "2026-11-18",
+  "category": "travel",
+  "vendor": "Tokyo MK Taxi",
+  "amount": 3000.0,
+  "currency": "JPY",
+  "receipt": "attached",
+  "pre_approval": null,
+  "description": "Taxi from Haneda airport to the customer office in Tokyo.",
+  "source": "user"
+}

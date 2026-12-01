@@ -1,0 +1,204 @@
+
+================================================================
+## 1. INTAKE: submit a new claim from the command line (process 1)
+## 2026-11-30T22:52:42Z
+================================================================
+$ .venv/bin/python -m expense_app submit --employee Omar Haddad --expense-date 2026-11-24 --category travel --vendor Uber --amount 38.50 --currency USD --receipt no --pre-approval  --description Ride share from the hotel to the Dell customer site in Round Rock for the quarterly review.
+Saved CLM-5009 -> /home/eduardo/Trainning/TCS_FDE_Training/07_Claude_Agent_SDK/Assessment2_expense-claims/solution/inbox/CLM-5009.json
+Saved file on disk:
+$ cat inbox/CLM-5009.json
+{
+  "id": "CLM-5009",
+  "employee": "Omar Haddad",
+  "submitted_at": "2026-11-30T22:52:42Z",
+  "expense_date": "2026-11-24",
+  "category": "travel",
+  "vendor": "Uber",
+  "amount": 38.5,
+  "currency": "USD",
+  "receipt": "missing",
+  "pre_approval": null,
+  "description": "Ride share from the hotel to the Dell customer site in Round Rock for the quarterly review.",
+  "source": "user"
+}
+
+================================================================
+## 2. REVIEW CLM-5009 with the agent (process 2)
+## 2026-11-30T22:52:42Z
+================================================================
+$ .venv/bin/python -m expense_app review CLM-5009
+Reviewing CLM-5009 (model claude-haiku-5-5) - tool calls:
+  -> inbox__read_claim({"claim_id": "CLM-5009"})
+  -> expense__get_policy_article({"article_id": "EX-200"})
+  -> expense__lookup_employee({"employee_name": "Omar Haddad"})
+  -> expense__screen_claim({"claim_id": "CLM-5009"})
+  -> expense__check_claim_history({"claim_id": "CLM-5009"})
+  -> expense__get_policy_article({"article_id": "EX-204"})
+  -> expense__check_documentation({"claim_id": "CLM-5009", "nature": "ground_transport", "per_diem_amount": 0})
+  -> expense__save_decision({"claim_id": "CLM-5009", "decision": "needs_info", "approved_amount_usd": 0, "policy_refs": ["EX-200", "EX-...)
+
+[success] turns=9 cost=$0.0021 tool calls=8
+
+--- agent summary ---
+**CLM-5009 (Omar Haddad): needs_info, USD 0.00**
+
+- **Decision:** needs_info. Nothing is approved yet.
+- **Amount:** USD 0.00 (claimed USD 38.50 for an Uber ride from the hotel to the Dell site in Round Rock, dated 2026-11-24).
+- **Escalation:** none.
+- **Flags:** missing_receipt.
+- **Policy articles used:** EX-200, EX-204.
+
+**Checks:**
+- No prohibited items. The screen found no keyword hits and no injection attempt.
+- Not a duplicate and not a split purchase. The only earlier claim on file is C-9005, which is a different expense.
+- Not late. It was submitted 6 days after the expense date.
+- No pre-approval is needed for this item, and none is on file.
+- The receipt is missing. EX-204 requires one for any single item of $25 or more, and this item is $38.50.
+
+**Next step:** Once Omar sends the receipt, I can amend the claim, re-run the checks and calculate the reimbursable amount. I have not run the amount calculation because the claim cannot be decided yet.
+
+**Draft reply to the employee (saved, held for reviewer approval):**
+
+Hi Omar,
+
+Thank you for submitting your Uber ride-share claim for $38.50 from 24 November 2026. Because this item is $25.00 or more, our policy requires a receipt showing the vendor, the date and the amount. No receipt is attached to this claim.
+
+Please send a copy of the Uber receipt for this ride so the claim can be reviewed. Once it is received, the claim will continue through review.
+
+This recommendation goes to a finance reviewer, who makes the final decision.
+
+Finance Operations
+
+=== CLM-5009 - recommended decision (revision 1) ===
+  decision             needs_info
+  approved_amount_usd  $0.00
+  escalate_to          none
+  escalation_reason    None
+  flags                ['missing_receipt']
+  policy_refs          ['EX-200', 'EX-204']
+  review_status        awaiting_human_approval
+
+--- draft reply to employee ---
+Hi Omar,
+
+Thank you for submitting your Uber ride-share claim for $38.50 from 24 November 2026. Because this item is $25.00 or more, our policy requires a receipt showing the vendor, the date and the amount. No receipt is attached to this claim.
+
+Please send a copy of the Uber receipt for this ride so the claim can be reviewed. Once it is received, the claim will continue through review.
+
+This recommendation goes to a finance reviewer, who makes the final decision.
+
+Finance Operations
+-------------------------------
+
+================================================================
+## 3. FOLLOW-UP #1 (process 3)
+## 2026-11-30T22:53:00Z
+================================================================
+$ .venv/bin/python -m expense_app ask CLM-5009 What exactly does the employee need to send us, and why?
+
+Agent: Omar needs to send a copy of the Uber receipt for the ride. It must show three things: the vendor (Uber), the date (24 November 2026), and the amount ($38.50).
+
+The reason is EX-204, which requires a receipt for any single item worth $25 or more in USD. The ride is $38.50, so it needs one. The claim was submitted with its receipt marked as missing, so the claim can't be decided until one is provided.
+[success] turns=1 cost=$0.0025
+
+================================================================
+## 4. FULL RESTART: no application process is running; only files remain
+## 2026-11-30T22:53:07Z
+================================================================
+$ ps -C python,python3 -o pid=,args= | grep -- '-m expense_app' || echo 'no expense_app process running'
+no expense_app process running
+Saved session mapping (state/sessions.json -> CLM-5009):
+057f79d1-6e41-4c46-a9b3-0d25366c95e9
+
+================================================================
+## 5. FOLLOW-UP #2 after the restart, with NEW facts -> decision must be updated (process 4)
+## 2026-11-30T22:53:07Z
+================================================================
+$ .venv/bin/python -m expense_app ask CLM-5009 Update: the employee has now emailed the Uber receipt. It shows vendor Uber, date 24 November 2026 and amount USD 38.50. Please update your review.
+  -> inbox__amend_claim({"claim_id": "CLM-5009", "receipt": "attached", "reviewer_note": "Finance reviewer reports employee emailed...)
+  -> expense__check_documentation({"claim_id": "CLM-5009", "nature": "ground_transport", "per_diem_amount": 0})
+  -> expense__calculate_reimbursement({"claim_id": "CLM-5009", "items": [{"kind": "ground_transport", "amount": 38.5, "label": "Uber ride, hotel ...)
+  -> expense__save_decision({"claim_id": "CLM-5009", "decision": "approve", "approved_amount_usd": 38.5, "policy_refs": ["EX-200", "EX-...)
+
+Agent: CLM-5009 is now recommended for approval at USD 38.50, which is the full claimed amount.
+
+- **Decision:** approve, USD 38.50, revision 2 saved.
+- **Escalation:** none.
+- **Flags:** none. The missing-receipt flag from the first review is cleared.
+- **Policy articles used:** EX-200, EX-202, EX-204.
+
+**What I checked:**
+- The receipt is now attached (vendor Uber, date 24 November 2026, amount USD 38.50). The documentation check passes.
+- The claim is a ground transport item at actual cost, so no cap applies.
+- Omar's month-to-date spend is $900.00. With this claim it reaches $938.50, which is within his $2,500.00 monthly cap.
+
+**Draft reply to the employee (saved, held for reviewer approval):**
+
+Hi Omar,
+
+Thank you for sending the Uber receipt for your ride from the hotel to the Dell site in Round Rock on 24 November 2026. The receipt shows the vendor, date and amount, so the missing-receipt question on this claim is resolved.
+
+We have recommended reimbursement of $38.50 for this claim. This recommendation goes to a finance reviewer, who makes the final decision.
+
+Finance Operations
+[success] turns=5 cost=$0.0040
+Decision was updated:
+
+=== CLM-5009 - recommended decision (revision 2) ===
+  decision             approve
+  approved_amount_usd  $38.50
+  escalate_to          none
+  escalation_reason    None
+  flags                []
+  policy_refs          ['EX-200', 'EX-202', 'EX-204']
+  review_status        awaiting_human_approval
+
+--- draft reply to employee ---
+Hi Omar,
+
+Thank you for sending the Uber receipt for your ride from the hotel to the Dell site in Round Rock on 24 November 2026. The receipt shows the vendor, date and amount, so the missing-receipt question on this claim is resolved.
+
+We have recommended reimbursement of $38.50 for this claim. This recommendation goes to a finance reviewer, who makes the final decision.
+
+Finance Operations
+-------------------------------
+
+================================================================
+## 6. FOLLOW-UP #3 (process 5): does the agent still know the claim and its history?
+## 2026-11-30T22:53:23Z
+================================================================
+$ .venv/bin/python -m expense_app ask CLM-5009 Remind me: which claim are we discussing, what did you recommend first, and what is the recommendation now?
+
+Agent: The claim is CLM-5009, submitted by Omar Haddad for an Uber ride of USD 38.50 on 24 November 2026, from the hotel to the Dell site in Round Rock.
+
+My first recommendation (revision 1) was needs_info, with USD 0.00 approved. The only issue was a missing receipt, which EX-204 requires for any item of $25 or more.
+
+The current recommendation (revision 2) is approve, USD 38.50. The receipt has since been attached, and the documentation check passes. No flags apply, and no escalation is needed, since Omar's month-to-date spend of $900.00 plus this claim comes to $938.50, within his $2,500.00 monthly cap.
+
+Both drafts are held for a finance reviewer's approval. Nothing has been sent to the employee.
+[success] turns=1 cost=$0.0043
+
+================================================================
+## 7. The saved decision file after the follow-ups (revision bumped)
+## 2026-11-30T22:53:30Z
+================================================================
+$ cat outbox/CLM-5009.json
+{
+  "claim_id": "CLM-5009",
+  "decision": "approve",
+  "approved_amount_usd": 38.5,
+  "policy_refs": [
+    "EX-200",
+    "EX-202",
+    "EX-204"
+  ],
+  "flags": [],
+  "reply_to_employee": "Hi Omar,\n\nThank you for sending the Uber receipt for your ride from the hotel to the Dell site in Round Rock on 24 November 2026. The receipt shows the vendor, date and amount, so the missing-receipt question on this claim is resolved.\n\nWe have recommended reimbursement of $38.50 for this claim. This recommendation goes to a finance reviewer, who makes the final decision.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": null,
+  "revision": 2,
+  "saved_at": "2026-11-30T22:53:19Z",
+  "review_status": "awaiting_human_approval",
+  "reply_approved_by": null,
+  "reply_approved_at": null
+}

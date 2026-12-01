@@ -1,0 +1,6 @@
+# Expense Claim Review Assistant - Python 3.10+
+claude-agent-sdk>=0.2.140     # the agent loop (bundles the Claude Code runtime)
+mcp>=1.23.0,<3                # the external stdio inbox server (FastMCP)
+python-dotenv>=1.0.0          # loads ANTHROPIC_API_KEY from .env
+streamlit>=1.50.0             # web UI
+pytest>=8.0                   # offline tests

@@ -1,0 +1,18 @@
+{
+  "claim_id": "CLM-5006",
+  "decision": "reject",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-203"
+  ],
+  "flags": [],
+  "reply_to_employee": "Hi Lucas,\n\nThank you for submitting claim CLM-5006 for the annual IntelliJ IDEA licence. Software licences and subscriptions are never reimbursed through expenses, whatever the price, so this claim cannot be paid through expense reimbursement.\n\nPlease ask IT to purchase the licence for you. This recommendation goes to a finance reviewer, who makes the final decision on the claim.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": null,
+  "revision": 1,
+  "saved_at": "2026-11-30T22:49:39Z",
+  "review_status": "awaiting_human_approval",
+  "reply_approved_by": null,
+  "reply_approved_at": null
+}
